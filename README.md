@@ -1,38 +1,38 @@
-# Instagram-Engagement-Analytics-NLP
-End-to-end data analytics project using NLP, Topic Modeling (LDA), and Regression Analysis in R to uncover the drivers of Instagram engagement for a travel lifestyle brand.
+# Instagram Engagement Analysis
 
-# 📱 Influencer Engagement Analytics & Optimization
+What drives likes and comments on Instagram posts by travel creators, analysed with text mining, topic modelling and regression. Group project for the course Digital Marketing Intelligence (MSc Marketing Analytics & Data Science, University of Groningen, 2026).
 
-## 📊 Project Overview
-This project applies advanced data analytics to deconstruct what truly drives user engagement (likes and comments) on Instagram. By analyzing 250 posts across 5 major travel influencers, this study develops a data-driven content strategy for **ROAM**, a solid perfume brand targeting digital nomads and travelers.
+## Problem
 
-The analysis challenges conventional social media wisdom, proving that authenticity and visual quality significantly outperform traditional "algorithm-hacking" tactics like hashtag stuffing.
+The client case was ROAM, a solid perfume brand aimed at travellers and digital nomads that wanted to work with travel influencers. We analysed 250 posts from five travel influencers to find out which features of a post are linked to higher engagement, and turned the results into posting guidelines.
 
-## 🛠️ Methodological Workflow
-The end-to-end pipeline was built in **R**, leveraging text and image data:
+## Method
 
-1. **Natural Language Processing (NLP)**: 
-   * Tokenization and text cleaning using `tidytext`.
-   * **Sentiment Analysis** applying multiple lexicons (AFINN, Bing, NRC) to quantify the emotional tone of captions.
-2. **Topic Modeling**:
-   * Implemented **Latent Dirichlet Allocation (LDA)** to cluster captions into 5 distinct latent themes (e.g., "Digital Nomad Lifestyle", "Van Life", "Outdoor Hiking").
-3. **Computer Vision / Image Feature Extraction**:
-   * Analyzed pre-extracted visual features including Brightness, Saturation, and Object Detection (e.g., presence of a person in the frame).
-4. **Statistical Modeling**:
-   * Built multivariable **Linear Regression models** (on log-transformed engagement metrics) to quantify the exact impact of visual and textual features on Likes and Comments. Tested for non-linear and interaction effects.
+- Data collection: posts and captions were collected with a Python script (Selenium).
+- Text processing: tokenisation and cleaning with tidytext, and sentiment scores from three lexicons (AFINN, Bing, NRC).
+- Topic modelling: LDA grouped the captions into five themes, such as digital nomad lifestyle, van life and outdoor hiking.
+- Image features: brightness, saturation and whether a person appears in the picture, taken from pre-extracted image data.
+- Regression: linear regressions on log-transformed likes and comments, including tests for non-linear and interaction effects.
 
-## 🚀 Key Data Science Insights
-* **Visuals Do the Heavy Lifting**: Image Brightness ($\beta = +1.17$) and Saturation ($\beta = +0.79$) strongly drive likes. 
-Human presence in the frame increases likes by **2.76x**.
-  **Hashtags Kill Conversation**: Counterintuitively, every additional hashtag significantly *reduces* comment engagement ($\beta = -0.163$), acting as a signal of low authenticity. 
-  **The "Digital Nomad" Premium**: LDA Topic Modeling revealed that posts clustered around the "Digital Nomad / Laptop Lifestyle" topic drove significantly more likes ($\beta = +5.58$) compared to pure "Outdoor Adventure" content, identifying a clear content gap. 
-**Authenticity > Positivity**: Overtly positive sentiment (AFINN) and question marks in captions actively hurt engagement, suggesting audiences reward raw storytelling over curated ad copy.
-## 💡 Strategic Recommendations
-Based on the regression outputs, the influencer playbook was optimized to:
-1. Prioritize bright, high-saturation outdoor imagery with the influencer always in-frame.
-2. Eliminate engagement-bait (questions) and restrict hashtags to a maximum of two.
-3. Pivot content themes towards the aspirational "work-travel" lifestyle to maximize reach.
+## Results
 
-## 💻 Tech Stack
-* **Language**: R
-* **Key Libraries**: `tidyverse`, `tidytext`, `topicmodels` (LDA), `SnowballC` (Stemming), `ggplot2`, `janitor`
+- Brighter (β = 1.17) and more saturated (β = 0.79) images receive more likes, and posts with a person in the frame get about 2.8 times as many likes.
+- Each additional hashtag lowers the number of comments (β = -0.163).
+- Posts in the digital nomad topic get more likes (β = 5.58) than pure outdoor content.
+- Very positive captions and captions with questions are associated with lower engagement.
+
+## Recommendations
+
+- Use bright, saturated images with the influencer in the frame.
+- Avoid question-style captions and limit posts to at most two hashtags.
+- Shift content toward the work-and-travel lifestyle theme.
+
+## Repository
+
+```
+code/instagram_scraper.py     collection of posts and captions
+code/engagement_analysis.R    text processing, sentiment, LDA and regression models
+docs/report.pdf               presentation
+```
+
+R packages: tidyverse, tidytext, topicmodels, SnowballC, ggplot2, janitor.
